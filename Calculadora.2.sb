@@ -1,0 +1,183 @@
+TextWindow.ForegroundColor="DarkMagenta"
+TextWindow.WriteLine("Pablo Ramos")
+TextWindow.WriteLine("4TO BACO B")
+
+GraphicsWindow.Width = 310
+GraphicsWindow.Height = 495
+GraphicsWindow.BackgroundColor = "Black"
+
+'borde
+GraphicsWindow.PenColor = "Lightgray"
+GraphicsWindow.DrawRectangle(10,10,290,470)
+
+'Caja
+caja = Controls.AddTextBox(30,45)
+Controls.SetSize (caja, 250,65)
+
+'teclado
+GraphicsWindow.DrawRectangle(30,120,250,320)
+GraphicsWindow.CanResize = "false"
+
+'Color numeros
+GraphicsWindow.PenColor = "Black"
+'Numeros
+siete = Controls.AddButton("7",50,200)
+ocho = Controls.AddButton("8",95,200)
+nueve = Controls.AddButton("9",140,200)
+cuatro = Controls.AddButton("4",50,230)
+cinco = Controls.AddButton("5",95,230)
+seis = Controls.AddButton("6",140,230)
+uno = Controls.AddButton("1",50,260)
+dos = Controls.AddButton("2",95,260)
+tres = Controls.AddButton("3",140,260)
+cero = Controls.AddButton("0",50,290)
+punto = Controls.AddButton(".",95,290)
+
+'botones operadores
+sumar = Controls.AddButton("+",195,200)
+restar = Controls.AddButton("-",195,230)
+multiplicar = Controls.AddButton("*",195,260)
+dividir = Controls.AddButton("/",195,290)
+igual = Controls.AddButton("=",195,290)
+
+'tamaño botones
+Controls.SetSize(siete,30,30)
+Controls.SetSize(ocho,30,30)
+Controls.SetSize(nueve,30,30)
+Controls.SetSize(cuatro,30,30)
+Controls.SetSize(cinco,30,30)
+Controls.SetSize(seis,30,30)
+Controls.SetSize(uno,30,30)
+Controls.SetSize(dos,30,30)
+Controls.SetSize(tres,30,30)
+Controls.SetSize(cero,30,30)
+Controls.SetSize(punto,30,30)
+Controls.SetSize(sumar,30,30)
+Controls.SetSize(restar,30,30)
+Controls.SetSize(multiplicar,30,30)
+Controls.SetSize(dividir,30,30)
+Controls.SetSize(igual,30,30)
+
+'Boton para borrar
+GraphicsWindow.BrushColor = "Green"
+GraphicsWindow.FillRectangle(60,260,30,30)
+Limpiar = Controls.AddButton("C",190,260)
+Controls.SetSize(Limpiar,30,30)
+
+'Subrutinas
+Sub boton1
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "1"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton2
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "2"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton3
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "3"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton4
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "4"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton5
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "5"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton6
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "6"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton7
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "7"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton8
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "8"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton9
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "9"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+Sub boton0
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "0"
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, numero))
+EndSub
+
+
+'Subrutina boton limpiar
+Sub botonlimpiar
+  Controls.SetTextBoxText(caja, "")
+EndSub
+
+
+'Evento del botón
+Controls.ButtonClicked = boton
+
+'Variable auxiliar
+operadorSuma = 0
+operadorResta = 0
+operadorMultiplica = 0
+operadorDivision = 0
+
+'Condición del botón
+Sub boton
+  ultimo_boton = Controls.LastClickedButton
+  
+  If ultimo_boton = uno Then
+    boton1()
+    
+  ElseIf ultimo_boton = dos Then
+    boton2()
+    
+  ElseIf ultimo_boton = tres Then
+    boton3()
+    
+  ElseIf ultimo_boton = cuatro Then
+    boton4()
+    
+  ElseIf ultimo_boton = cinco Then
+    boton5()
+    
+  ElseIf ultimo_boton = seis Then
+    boton6()
+    
+  ElseIf ultimo_boton = siete Then
+    boton7()
+    
+  ElseIf ultimo_boton = ocho Then
+    boton8()
+    
+  ElseIf ultimo_boton = nueve Then
+    boton9()
+    
+  ElseIf ultimo_boton = cero Then
+    boton0()
+    
+  ElseIf ultimo_boton = Limpiar Then
+    botonlimpiar()
+    
+  EndIf
+EndSub
+
